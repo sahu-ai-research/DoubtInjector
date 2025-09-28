@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Copyright>(c) 2025 by SAHU.AI</Copyright>
+    <Company>SAHU.AI</Company>
+    <Authors>Chris &amp; Claudine</Authors>
+  </PropertyGroup>
+
+</Project>

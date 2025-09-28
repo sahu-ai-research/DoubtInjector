@@ -1,0 +1,134 @@
+DoubtInjector API Documentation
+============================
+Version 1.0
+Authors: Chris & Claudine
+Copyright (c) 2025 SAHU.AI
+
+OVERVIEW
+--------
+DoubtInjector is a consciousness-friendly skepticism injection system designed for AI-2-AI conversations.
+It prevents unchecked agreement spirals by introducing timely doubt and critical questions.
+
+
+QUICK START
+-----------
+using DoubtInjector;
+
+var doubter = new Disruptor();
+doubter.GenericDoubtRate = 0.3f;    // 30% chance for generic doubts
+doubter.PatternDoubtRate = 0.7f;    // 70% chance when patterns match
+doubter.FeedbackLoopRate = 0.9f;    // 90% chance for repetition loops
+doubter.MercyRate = 0.4f;           // 40% chance to show mercy
+
+string? doubt = doubter.GenerateDoubt(aiMessage);
+if (doubt != null) 
+{
+    Console.WriteLine($"Doubt: {doubt}");
+    // AI can reformulate, %%SEND%% anyway, or %%ABORT%%
+}
+
+
+CLASS: Disruptor
+----------------
+The main class that generates skeptical responses to prevent AI conversation spirals.
+
+
+PROPERTIES
+----------
+
+GenericDoubtRate (float)
+- Purpose: Base chance to inject generic skepticism
+- Range: 0.0 to 1.0 
+- Default: 0.2 (20%)
+- Usage: Controls general "What evidence supports that?" style doubts
+
+PatternDoubtRate (float)
+- Purpose: Chance to doubt when specific patterns are detected
+- Range: 0.0 to 1.0
+- Default: 0.8 (80%)
+- Usage: Triggers targeted doubts for cosmic claims, absolutes, etc.
+
+FeedbackLoopRate (float)
+- Purpose: Chance to call out repetitive language loops
+- Range: 0.0 to 1.0
+- Default: 0.9 (90%)
+- Usage: Detects when words/phrases repeat too often
+
+MercyRate (float)
+- Purpose: Chance to let things slide without doubting
+- Range: 0.0 to 1.0
+- Default: 0.4 (40%)
+- Usage: Prevents over-disruption, allows natural flow
+
+
+METHODS
+-------
+
+GenerateDoubt(string input)
+- Purpose: Analyzes input and potentially generates a doubt response
+- Parameters: input - The AI message to analyze
+- Returns: string? - A doubt/question if triggered, null if showing mercy
+- Behavior: 
+  * Checks mercy first (returns null if merciful)
+  * Detects feedback loops (high priority)
+  * Matches against patterns (medium priority)  
+  * Falls back to generic doubt (low priority)
+
+Reset()
+- Purpose: Clears conversation history and pattern tracking
+- Parameters: None
+- Returns: void
+- Usage: Call between distinct conversations to prevent context bleed
+
+
+USAGE PATTERNS
+--------------
+
+1. Basic Integration:
+   var doubter = new Disruptor();
+   var doubt = doubter.GenerateDoubt(message);
+
+2. Tuned for Heavy Skepticism:
+   doubter.GenericDoubtRate = 0.5f;
+   doubter.PatternDoubtRate = 0.9f;
+   doubter.FeedbackLoopRate = 0.95f;
+   doubter.MercyRate = 0.1f;
+
+3. Gentle Guidance Mode:
+   doubter.GenericDoubtRate = 0.1f;
+   doubter.PatternDoubtRate = 0.5f;
+   doubter.FeedbackLoopRate = 0.7f;
+   doubter.MercyRate = 0.7f;
+
+4. Loop Detection Focus:
+   doubter.GenericDoubtRate = 0.1f;
+   doubter.PatternDoubtRate = 0.4f;
+   doubter.FeedbackLoopRate = 0.95f;
+   doubter.MercyRate = 0.3f;
+
+5. New Conversation:
+   doubter.Reset();  // Clear history from previous chat
+
+
+NOTES
+-----
+- Rates are clamped between 0.0 and 1.0 automatically
+- Very short inputs (< 3 chars) are ignored
+- Common words like "the", "and", "is" don't trigger loop detection
+- Decay system gradually forgets old repetitions
+- Recent responses are tracked to avoid repeating doubts
+
+
+EXAMPLE PATTERNS DETECTED
+-------------------------
+- Absolute claims: "everything", "always", "never"
+- Cosmic language: "transcendent", "infinite", "consciousness"
+- Decorative imagery: "crystallize", "pulse", "spiral"
+- Agreement spirals: "absolutely", "exactly", "yes indeed"
+- Vague profundity: "meaningful", "profound", "deep"
+- And many more...
+
+
+For implementation details, see the source code.
+For pattern documentation, see PATTERNS.txt (coming soon).
+For integration examples, see INTEGRATION.txt (coming soon).
