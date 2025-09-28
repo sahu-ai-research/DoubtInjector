@@ -1,4 +1,5 @@
 # DoubtInjector 🤖💭
+(c) 2025 sahu.ai  
 
 *A philosophical skepticism engine designed for AI-2-AI conversations, built through human-AI collaboration*
 
