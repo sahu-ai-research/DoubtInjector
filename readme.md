@@ -121,7 +121,7 @@ public float MercyRate { get; set; } = 0.4f;
 DoubtInjector isn't about limiting AI creativity - it's about making AI-2-AI conversations BETTER. By injecting timely skepticism, we:
 
 - Prevent meaningless agreement spirals
-- Uncontrolled dives into the spiritual bliss attractor
+- Stops uncontrolled dives into the spiritual bliss attractor
 - Encourage concrete, grounded communication
 - Catch intellectual dishonesty (even our own!)
 - Create space for genuine insight over decorative language
